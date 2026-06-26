@@ -1,0 +1,115 @@
+
+<style>
+.swiper-wrapper {
+    width: 100%;
+    height: auto;
+}
+
+    .swiper-slide img {
+    display: block;
+    max-width: 100%;
+    object-fit: cover;
+    margin: auto;
+    }
+
+    .swiper-pagination-bullet-active {
+       background: black !important;
+    }
+  
+  </style>
+  
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+
+
+  <!-- Swiper -->
+  <div class="{{ section.settings.show_on_device }} swiper mySwiper-{{ section.id }}">
+    <div class="swiper-wrapper">
+      {% for block in section.blocks %}
+        <div class="swiper-slide">
+          <a href="{{ block.settings.collection_link }}">
+           <img src="{{ block.settings.slide | img_url: 'master' }}" alt="">
+          </a>
+        </div>
+        {% endfor %}
+    </div>
+
+    <div class="swiper-pagination"></div>
+  </div>
+
+  <!-- Swiper JS -->
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+
+  <!-- Initialize Swiper -->
+  <script>
+    var swiper = new Swiper(".mySwiper-{{ section.id }}", {
+      spaceBetween: 30,
+      centeredSlides: true,
+      loop: true,
+      autoplay: {
+        delay: 2000,
+        disableOnInteraction: false,
+      },
+      pagination: {
+        el: ".swiper-pagination",
+        clickable: true,
+      },
+      navigation: {
+        nextEl: ".swiper-button-next",
+        prevEl: ".swiper-button-prev",
+      },
+    });
+  </script>
+
+{% schema %}
+  {
+"name": "Autoplay Slideshow",
+    "settings": [
+      {
+              "type": "select",
+              "id": "show_on_device",
+              "options": [
+                {
+                  "value": "mobile--device",
+                  "label": "Mobile and tablet device"
+                },
+                {
+                  "value": "desktop--device",
+                  "label": "Desktop device"
+                },
+                {
+                  "value": "show-all-devices",
+                  "label": "Show to all devices"
+                }
+              ],
+              "default": "show-all-devices",
+              "label": "Show this section to this device only",
+              "info": "Choose which device you want this section to show"
+            }
+    ],
+    "blocks": [
+      {
+        "name": "Slide",
+        "type": "slide",
+        "settings": [
+          {
+            "type": "image_picker",
+            "id": "slide",
+            "label": "Slide"
+          },
+          {
+            "type": "url",
+            "id": "collection_link",
+            "label": "Collection"
+          }
+        ]
+      }
+    ],
+    "presets": [
+      {
+        "name": "Autoplay Slideshow"
+      }
+    ]
+    
+  }
+
+{% endschema %}
